@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>特定技能１号 建設 – Chương 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Be+Vietnam+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0d1117; --bg2:#161b22; --bg3:#1c2230;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14);
+  --teal:#2dd4bf; --teal-dark:#0f9488;
+  --amber:#f59e0b; --amber-light:#fcd34d;
+  --red:#ef4444; --red-soft:rgba(239,68,68,0.13);
+  --green:#22c55e; --green-soft:rgba(34,197,94,0.11);
+  --text:#e2e8f0; --text2:#94a3b8; --text3:#64748b;
+  --shadow:0 4px 24px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Be Vietnam Pro','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;}
+.hero{background:linear-gradient(160deg,#0d1117 0%,#0f2027 50%,#0d1117 100%);padding:52px 20px 40px;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+.hero::before{content:'法';position:absolute;font-family:'Noto Serif JP',serif;font-size:360px;color:rgba(45,212,191,0.04);bottom:-80px;left:-40px;line-height:1;pointer-events:none;}
+.hero-chip{display:inline-block;background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.3);color:var(--teal);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:5px 18px;border-radius:20px;margin-bottom:18px;}
+.hero h1{font-family:'Noto Serif JP',serif;font-size:clamp(24px,5vw,46px);font-weight:700;color:#fff;line-height:1.25;}
+.hero h1 em{font-style:normal;color:var(--teal);}
+.hero-sub{margin-top:8px;color:var(--text2);font-size:14px;}
+.hero-stats{display:flex;justify-content:center;gap:36px;margin-top:26px;flex-wrap:wrap;}
+.hs .num{font-family:'Noto Serif JP',serif;font-size:28px;font-weight:700;color:var(--amber-light);}
+.hs .lbl{font-size:11px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;}
+.nav{position:sticky;top:0;z-index:200;background:rgba(13,17,23,0.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;justify-content:center;padding:0 12px;}
+.nbtn{padding:14px 20px;background:none;border:none;color:var(--text3);font-family:'Be Vietnam Pro',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border-bottom:2.5px solid transparent;transition:all .2s;white-space:nowrap;}
+.nbtn:hover{color:var(--text);}
+.nbtn.on{color:var(--teal);border-bottom-color:var(--teal);}
+.sec{display:none;max-width:860px;margin:0 auto;padding:36px 20px 64px;}
+.sec.on{display:block;animation:up .3s ease;}
+@keyframes up{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.sec-title{font-family:'Noto Serif JP',serif;font-size:19px;color:var(--teal);margin-bottom:22px;padding-bottom:11px;border-bottom:1px solid rgba(45,212,191,0.18);display:flex;align-items:center;gap:10px;}
+.badge{background:var(--teal-dark);color:#fff;font-size:10px;font-weight:700;padding:2px 10px;border-radius:10px;letter-spacing:1px;}
+.tblock{background:var(--bg2);border:1px solid var(--border);border-top:3px solid var(--teal);border-radius:10px;padding:20px 22px;margin-bottom:16px;transition:box-shadow .2s;}
+.tblock:hover{box-shadow:0 0 0 1px rgba(45,212,191,0.18),var(--shadow);}
+.tblock h3{font-family:'Noto Serif JP',serif;font-size:14.5px;color:var(--amber-light);margin-bottom:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ttag{background:rgba(245,158,11,0.13);border:1px solid rgba(245,158,11,0.28);color:var(--amber);font-size:10px;padding:2px 8px;border-radius:6px;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;}
+.ntable{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px;}
+.ntable th{background:rgba(45,212,191,0.07);color:var(--teal);padding:8px 12px;text-align:left;font-weight:700;border-bottom:1px solid rgba(45,212,191,0.13);font-size:11px;}
+.ntable td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top;}
+.ntable tr:last-child td{border-bottom:none;}
+.hl{color:var(--amber-light);font-weight:700;font-size:15px;}
+.warn{background:rgba(239,68,68,0.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px;font-size:12.5px;color:#fca5a5;line-height:1.65;}
+.info{background:rgba(45,212,191,0.06);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px;font-size:12.5px;color:#99f6e4;line-height:1.65;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+@media(max-width:540px){.g2{grid-template-columns:1fr;}}
+.mc{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:11px 13px;}
+.mc .jp{font-family:'Noto Serif JP',serif;font-size:15px;font-weight:700;color:#fff;}
+.mc .kana{font-size:11px;color:var(--teal);margin:3px 0 4px;}
+.mc .vn{font-size:12px;color:var(--text2);}
+.csgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px;margin-top:6px;}
+.csi{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 13px;}
+.csi .n{font-size:20px;font-weight:700;color:var(--amber-light);font-family:'Noto Serif JP',serif;}
+.csi .l{font-size:12px;color:var(--text2);line-height:1.4;margin-top:3px;}
+.csi .s{font-size:11px;color:var(--text3);margin-top:3px;}
+.vfilter{width:100%;padding:11px 15px;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:14px;outline:none;transition:border .2s;margin-bottom:10px;}
+.vfilter:focus{border-color:var(--teal);}
+.vfilter::placeholder{color:var(--text3);}
+.ftags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.ftag{padding:5px 13px;background:var(--bg2);border:1px solid var(--border2);border-radius:14px;color:var(--text3);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;}
+.ftag.on{background:rgba(45,212,191,0.1);border-color:var(--teal);color:var(--teal);}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;}
+.vcard{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:13px 15px;transition:border-color .2s,transform .15s;}
+.vcard:hover{border-color:rgba(45,212,191,0.3);transform:translateY(-2px);}
+.vcard .jp{font-family:'Noto Serif JP',serif;font-size:17px;font-weight:700;color:#fff;}
+.vcard .kana{font-size:11px;color:var(--teal);margin:4px 0 5px;}
+.vcard .vn{font-size:12.5px;color:var(--text2);line-height:1.5;}
+.vcard .vtag{display:inline-block;margin-top:7px;background:rgba(245,158,11,0.1);color:var(--amber);font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;}
+.qtoolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+.qmodes{display:flex;gap:6px;flex-wrap:wrap;}
+.qmode{padding:7px 15px;background:var(--bg2);border:1px solid var(--border2);border-radius:18px;color:var(--text3);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.qmode.on{background:rgba(45,212,191,0.09);border-color:var(--teal);color:var(--teal);}
+.spill{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.22);color:var(--amber-light);font-size:13px;font-weight:700;padding:7px 17px;border-radius:18px;}
+.pwrap{margin-bottom:18px;}
+.pinfo{display:flex;justify-content:space-between;font-size:12px;color:var(--text3);margin-bottom:6px;}
+.pbar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.pfill{height:100%;background:linear-gradient(to right,var(--teal),var(--amber));border-radius:2px;transition:width .4s ease;}
+.qbox{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px 22px;box-shadow:var(--shadow);}
+.qmeta{display:flex;align-items:center;gap:8px;margin-bottom:11px;}
+.qnum{font-size:11px;color:var(--text3);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.qtype{background:rgba(59,130,246,0.13);color:#93c5fd;font-size:10px;font-weight:700;padding:3px 9px;border-radius:7px;}
+.qjp{font-family:'Noto Serif JP',serif;font-size:16.5px;color:#fff;line-height:1.75;margin-bottom:5px;}
+.qkana{font-size:12px;color:var(--text3);margin-bottom:16px;line-height:1.6;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:12px 15px;background:rgba(255,255,255,0.03);border:1.5px solid var(--border);border-radius:9px;color:var(--text2);font-size:13.5px;cursor:pointer;transition:all .17s;text-align:left;width:100%;line-height:1.5;font-family:'Be Vietnam Pro','Noto Sans JP',sans-serif;}
+.opt .lbl{width:25px;height:25px;min-width:25px;border-radius:50%;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text3);transition:all .17s;}
+.opt:hover:not(:disabled){background:rgba(45,212,191,0.06);border-color:rgba(45,212,191,0.38);color:#fff;}
+.opt:hover:not(:disabled) .lbl{background:var(--teal);color:#0d1117;}
+.opt.correct{background:var(--green-soft);border-color:var(--green);color:#bbf7d0;}
+.opt.correct .lbl{background:var(--green);color:#fff;}
+.opt.wrong{background:var(--red-soft);border-color:var(--red);color:#fecaca;}
+.opt.wrong .lbl{background:var(--red);color:#fff;}
+.opt:disabled{cursor:default;}
+.expl{margin-top:15px;padding:13px 15px;background:rgba(45,212,191,0.05);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;font-size:13px;color:#99f6e4;line-height:1.75;display:none;}
+.expl.on{display:block;animation:up .25s;}
+.qactions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+.btnext{padding:11px 26px;background:linear-gradient(135deg,var(--teal-dark),#0e7490);border:none;border-radius:8px;color:#fff;font-family:'Be Vietnam Pro',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:filter .2s,transform .15s;display:none;}
+.btnext:hover{filter:brightness(1.12);transform:translateY(-1px);}
+.btrestart{padding:11px 20px;background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:8px;color:var(--text2);font-family:'Be Vietnam Pro',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+.btrestart:hover{background:rgba(255,255,255,0.08);color:#fff;}
+.result{display:none;text-align:center;padding:48px 20px;}
+.result.on{display:block;animation:up .4s;}
+.rbig{font-family:'Noto Serif JP',serif;font-size:78px;font-weight:700;background:linear-gradient(135deg,var(--teal),var(--amber-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.rmsg{font-size:16px;color:var(--text2);margin:14px 0 26px;}
+footer{text-align:center;padding:26px 16px;font-size:12px;color:var(--text3);border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-chip">特定技能１号 建設分野</div>
+  <h1>CHƯƠNG 2<br><em>法令・労働基準知識</em></h1>
+  <p class="hero-sub">Kiến thức luật lao động và pháp lệnh xây dựng</p>
+  <div class="hero-stats">
+    <div class="hs"><div class="num">40</div><div class="lbl">Câu hỏi</div></div>
+    <div class="hs"><div class="num">14</div><div class="lbl">Con số trọng tâm</div></div>
+    <div class="hs"><div class="num">40</div><div class="lbl">Từ vựng</div></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nbtn on" onclick="showTab('theory',this)">Lý thuyết</button>
+  <button class="nbtn" onclick="showTab('vocab',this)">Từ vựng</button>
+  <button class="nbtn" onclick="showTab('quiz',this)">Bài test (40 câu)</button>
+</nav>
+
+<div id="theory" class="sec on">
+  <div class="sec-title">Lý thuyết trọng tâm <span class="badge">CHƯƠNG 2</span></div>
+
+  <div class="tblock">
+    <h3><span class="ttag">労働基準法</span> Thời gian làm việc và nghỉ ngơi</h3>
+    <table class="ntable">
+      <tr><th>Quy định</th><th>Con số</th><th>Ghi nhớ</th></tr>
+      <tr><td>Giờ làm tối đa 1 ngày</td><td><span class="hl">8 tiếng</span></td><td>Cặp không tách: 1日8時間 và 1週40時間</td></tr>
+      <tr><td>Giờ làm tối đa 1 tuần</td><td><span class="hl">40 tiếng</span></td><td>Vượt = tăng ca</td></tr>
+      <tr><td>Nghỉ khi làm hơn 6 tiếng</td><td><span class="hl">45 phút</span></td><td>6h → 45 phút</td></tr>
+      <tr><td>Nghỉ khi làm hơn 8 tiếng</td><td><span class="hl">60 phút</span></td><td>8h → 60 phút (HAY THI)</td></tr>
+      <tr><td>Giới hạn tăng ca mỗi tháng</td><td><span class="hl">45 giờ</span></td><td>Cặp: 45h/tháng + 360h/năm</td></tr>
+      <tr><td>Giới hạn tăng ca mỗi năm</td><td><span class="hl">360 giờ</span></td><td>Không hoán đổi hai cặp</td></tr>
+    </table>
+    <div class="warn">Bẫy phổ biến nhất: đề hỏi làm hơn 8 tiếng rồi cho 45 phút làm mồi. 6h=45 phút, 8h=60 phút, hai cặp này không hoán đổi.</div>
+  </div>
+
+  <div class="tblock">
+    <h3><span class="ttag">割増賃金</span> Phụ cấp tăng ca</h3>
+    <table class="ntable">
+      <tr><th>Loại</th><th>Tỉ lệ</th><th>Mẹo nhớ</th></tr>
+      <tr><td>Tăng ca thường (時間外)</td><td><span class="hl">+25%</span></td><td>Thấp nhất trong 3 loại</td></tr>
+      <tr><td>Làm ngày nghỉ (休日)</td><td><span class="hl">+35%</span></td><td>Ngày nghỉ quý hơn nên bù nhiều hơn</td></tr>
+      <tr><td>Làm đêm (深夜)</td><td><span class="hl">+25%</span></td><td>Bằng tăng ca thường</td></tr>
+      <tr><td>Tăng ca trên 60h trong tháng</td><td><span class="hl">+50%</span></td><td>Phải vượt 60h mới được mức này</td></tr>
+    </table>
+    <div class="warn">45% không tồn tại trong luật Nhật. Chỉ có 25%, 35%, 50%. Đề đặt 45% vào để câu người đoán mò.</div>
+  </div>
+
+  <div class="tblock">
+    <h3><span class="ttag">数字まとめ</span> 9 con số phải thuộc lòng</h3>
+    <div class="csgrid">
+      <div class="csi"><div class="n">6 tháng + 80%</div><div class="l">Điều kiện nghỉ phép có lương (有給休暇)</div><div class="s">Đủ 2 điều kiện thì được 10 ngày phép</div></div>
+      <div class="csi"><div class="n">30 ngày</div><div class="l">Báo trước khi sa thải (解雇予告)</div><div class="s">Hoặc trả lương 30 ngày thay thế</div></div>
+      <div class="csi"><div class="n">6 hạng mục</div><div class="l">Điều kiện lao động bắt buộc phải thông báo</div><div class="s">Khi ký hợp đồng lao động</div></div>
+      <div class="csi"><div class="n">50 người</div><div class="l">Ngưỡng bắt buộc kiểm tra stress</div><div class="s">Dưới 50: không bắt buộc</div></div>
+      <div class="csi"><div class="n">1 năm/lần</div><div class="l">Khám sức khỏe định kỳ (定期健康診断)</div><div class="s">Áp dụng tất cả nhân viên</div></div>
+      <div class="csi"><div class="n">12 tháng</div><div class="l">Điều kiện nhận bảo hiểm thất nghiệp</div><div class="s">Trong vòng 2 năm trước khi nghỉ</div></div>
+      <div class="csi"><div class="n">100g</div><div class="l">Drone phải đăng ký từ trọng lượng này</div><div class="s">Dưới 100g: miễn đăng ký</div></div>
+      <div class="csi"><div class="n">60m</div><div class="l">Phải lắp đèn cảnh báo hàng không</div><div class="s">Tính từ mặt đất hoặc mặt nước</div></div>
+      <div class="csi"><div class="n">14 ngày</div><div class="l">Báo trước khi phá dỡ công trình có amiăng</div><div class="s">Gửi Ủy ban tỉnh (都道府県知事)</div></div>
+    </div>
+  </div>
+
+  <div class="tblock">
+    <h3><span class="ttag">保険</span> Phân biệt hai loại bảo hiểm</h3>
+    <table class="ntable">
+      <tr><th>Bảo hiểm</th><th>Ai đóng phí?</th><th>Điểm quan trọng</th></tr>
+      <tr><td>労災保険 (tai nạn LĐ)</td><td><span class="hl">Chủ trả 100%</span></td><td>Chi phí điều trị: toàn bộ, không mất đồng nào</td></tr>
+      <tr><td>雇用保険 (thất nghiệp)</td><td><span class="hl">Cả hai cùng đóng</span></td><td>Cần 12 tháng trong 2 năm gần nhất</td></tr>
+    </table>
+    <div class="info">Câu 37 là bẫy tổng hợp: lấy hai dòng này ghép lại. Nhớ bảng này thì câu 37 làm trong 3 giây.</div>
+  </div>
+
+  <div class="tblock">
+    <h3><span class="ttag">各種法令</span> Phân biệt các luật chuyên ngành</h3>
+    <div class="g2">
+      <div class="mc"><div class="jp">建設業法</div><div class="kana">けんせつぎょうほう</div><div class="vn">Nâng cao phẩm chất người hành nghề xây dựng</div></div>
+      <div class="mc"><div class="jp">建築基準法</div><div class="kana">けんちくきじゅんほう</div><div class="vn">Tiêu chuẩn tối thiểu cho bản thân công trình</div></div>
+      <div class="mc"><div class="jp">建設リサイクル法</div><div class="kana">けんせつりさいくるほう</div><div class="vn">Phân loại, tái chế rác thải phá dỡ</div></div>
+      <div class="mc"><div class="jp">消防法</div><div class="kana">しょうぼうほう</div><div class="vn">Giảm thiệt hại từ hỏa hoạn và thiên tai</div></div>
+      <div class="mc"><div class="jp">水道法</div><div class="kana">すいどうほう</div><div class="vn">Nước sạch, đủ, giá rẻ — nâng cao sức khỏe cộng đồng</div></div>
+      <div class="mc"><div class="jp">ガス事業法</div><div class="kana">がすじぎょうほう</div><div class="vn">Khí đô thị (都市ガス) qua ống dẫn, KHÔNG phải LPG bình</div></div>
+      <div class="mc"><div class="jp">騒音規制法</div><div class="kana">そうおんきせいほう</div><div class="vn">Bảo tồn môi trường sống, bảo vệ sức khỏe người dân</div></div>
+      <div class="mc"><div class="jp">下水道法</div><div class="kana">げすいどうほう</div><div class="vn">Tiêu chuẩn xả thải theo từng tỉnh — không phải tổng thầu tự đặt</div></div>
+    </div>
+    <div class="warn">Quy tắc vàng câu hỏi mục đích luật: đáp án đúng LUÔN là thứ bảo vệ con người hoặc nâng cao chất lượng. Không bao giờ là tăng lợi nhuận hay tăng số lượng.</div>
+  </div>
+
+  <div class="tblock">
+    <h3><span class="ttag">資格</span> Phân biệt 4 loại bằng hay nhầm</h3>
+    <div class="g2">
+      <div class="mc"><div class="jp">電気工事士</div><div class="kana">でんきこうじし</div><div class="vn">Điện dân dụng và công nghiệp (ổ cắm, cầu dao, dây điện)</div></div>
+      <div class="mc"><div class="jp">工事担任者</div><div class="kana">こうじたんにんしゃ</div><div class="vn">Viễn thông, mạng cáp, internet, điện thoại</div></div>
+      <div class="mc"><div class="jp">消防設備士</div><div class="kana">しょうぼうせつびし</div><div class="vn">Thiết bị PCCC (bình chữa cháy, đầu báo khói, sprinkler)</div></div>
+      <div class="mc"><div class="jp">技能士</div><div class="kana">ぎのうし</div><div class="vn">Danh hiệu sau khi đỗ 技能検定, KHÔNG phải 技術士</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="vocab" class="sec">
+  <div class="sec-title">Từ vựng trọng tâm <span class="badge">40 TỪ</span></div>
+  <input class="vfilter" type="text" placeholder="Tìm từ tiếng Nhật hoặc tiếng Việt..." oninput="filterVocab(this.value)">
+  <div class="ftags" id="ftags"></div>
+  <div class="vgrid" id="vgrid"></div>
+</div>
+
+<div id="quiz" class="sec">
+  <div class="sec-title">Bài test <span class="badge">40 CÂU</span></div>
+  <div class="qtoolbar">
+    <div class="qmodes">
+      <button class="qmode on" onclick="setMode('all',this)">Tất cả (40)</button>
+      <button class="qmode" onclick="setMode('law',this)">Luật lao động</button>
+      <button class="qmode" onclick="setMode('safety',this)">An toàn &amp; bảo hiểm</button>
+      <button class="qmode" onclick="setMode('reg',this)">Pháp lệnh</button>
+    </div>
+    <div class="spill">Điểm: <span id="scoreNum">0</span></div>
+  </div>
+  <div id="quizArea">
+    <div class="pwrap">
+      <div class="pinfo"><span>Câu <span id="qIdx">1</span> / <span id="qTot">40</span></span><span id="qPct">0%</span></div>
+      <div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+    </div>
+    <div id="qContainer"></div>
+    <div class="qactions">
+      <button class="btnext" id="btnext" onclick="nextQ()">Câu tiếp theo</button>
+      <button class="btrestart" onclick="restart()">Làm lại</button>
+    </div>
+  </div>
+  <div class="result" id="resultBox">
+    <div class="rbig" id="rScore"></div>
+    <div class="rmsg" id="rMsg"></div>
+    <button class="btrestart" style="margin:0 auto;display:block;" onclick="restart()">Làm lại từ đầu</button>
+  </div>
+</div>
+
+<footer>特定技能１号 建設分野 — Chương 2 | Tài liệu ôn tập</footer>
+
+<script>
+var VOCAB = [
+  {jp:"労働基準法",kana:"ろうどうきじゅんほう",vn:"Luật tiêu chuẩn lao động — quy định giờ làm, lương, nghỉ phép",tag:"Luật"},
+  {jp:"法定労働時間",kana:"ほうていろうどうじかん",vn:"Giờ làm theo luật: 1 ngày 8h, 1 tuần 40h",tag:"Thời gian"},
+  {jp:"時間外労働",kana:"じかんがいろうどう",vn:"Làm ngoài giờ (tăng ca) — cộng thêm ít nhất 25%",tag:"Lương"},
+  {jp:"割増賃金",kana:"わりましちんぎん",vn:"Lương phụ cấp tăng ca, ngày nghỉ, làm đêm",tag:"Lương"},
+  {jp:"休日労働",kana:"きゅうじつろうどう",vn:"Làm ngày nghỉ chính thức — cộng thêm 35%",tag:"Lương"},
+  {jp:"年次有給休暇",kana:"ねんじゆうきゅうきゅうか",vn:"Nghỉ phép có lương hàng năm — cần 6 tháng và 80% điểm danh",tag:"Nghỉ phép"},
+  {jp:"解雇予告",kana:"かいこよこく",vn:"Báo trước khi sa thải — ít nhất 30 ngày",tag:"Hợp đồng"},
+  {jp:"賃金支払い",kana:"ちんぎんしはらい",vn:"Trả lương — bằng tiền mặt, trực tiếp cho người lao động, hàng tháng",tag:"Lương"},
+  {jp:"パワーハラスメント",kana:"ぱわーはらすめんと",vn:"Quấy rối quyền lực — lạm dụng vị thế gây đau khổ tinh thần hoặc thể xác",tag:"Môi trường"},
+  {jp:"労働安全衛生法",kana:"ろうどうあんぜんえいせいほう",vn:"Luật an toàn vệ sinh lao động",tag:"Luật"},
+  {jp:"墜落・転落",kana:"ついらく・てんらく",vn:"Rơi từ cao hoặc ngã lăn — nguyên nhân tử vong số 1 ngành xây dựng",tag:"An toàn"},
+  {jp:"フルハーネス型",kana:"ふるはーねすがた",vn:"Dây đai toàn thân — nguyên tắc phải dùng thay thế 胴ベルト型",tag:"An toàn"},
+  {jp:"ストレスチェック",kana:"すとれすちぇっく",vn:"Kiểm tra stress — bắt buộc từ 50 người, mỗi năm một lần",tag:"Sức khỏe"},
+  {jp:"定期健康診断",kana:"ていきけんこうしんだん",vn:"Khám sức khỏe định kỳ — 1 lần mỗi năm cho tất cả nhân viên",tag:"Sức khỏe"},
+  {jp:"リスクアセスメント",kana:"りすくあせすめんと",vn:"Đánh giá rủi ro — tìm và loại bỏ nguy hiểm tiềm ẩn tại nơi làm",tag:"An toàn"},
+  {jp:"労災保険",kana:"ろうさいほけん",vn:"Bảo hiểm tai nạn lao động — chủ trả 100% phí, chi trả toàn bộ viện phí",tag:"Bảo hiểm"},
+  {jp:"通勤災害",kana:"つうきんさいがい",vn:"Tai nạn trên đường đi làm — phải đi đúng lộ trình hợp lý",tag:"Bảo hiểm"},
+  {jp:"労災かくし",kana:"ろうさいかくし",vn:"Che giấu tai nạn lao động — chủ không nộp báo cáo tai nạn, phạm pháp",tag:"Bảo hiểm"},
+  {jp:"雇用保険",kana:"こようほけん",vn:"Bảo hiểm thất nghiệp — cần 12 tháng trong 2 năm gần nhất",tag:"Bảo hiểm"},
+  {jp:"最低賃金",kana:"さいていちんぎん",vn:"Lương tối thiểu — đặt theo từng tỉnh thành (都道府県)",tag:"Lương"},
+  {jp:"建設業法",kana:"けんせつぎょうほう",vn:"Luật ngành xây dựng — mục đích: nâng cao phẩm chất người hành nghề",tag:"Luật"},
+  {jp:"建築基準法",kana:"けんちくきじゅんほう",vn:"Luật tiêu chuẩn xây dựng — quy tắc tối thiểu cho bản thân công trình",tag:"Luật"},
+  {jp:"産業廃棄物",kana:"さんぎょうはいきぶつ",vn:"Rác thải công nghiệp — manifest do tổng thầu (元請け) lập",tag:"Môi trường"},
+  {jp:"建設リサイクル法",kana:"けんせつりさいくるほう",vn:"Luật tái chế xây dựng — phân loại theo vật liệu, tái sử dụng",tag:"Luật"},
+  {jp:"無人航空機",kana:"むじんこうくうき",vn:"Drone, máy bay không người lái — từ 100g phải đăng ký",tag:"Kỹ thuật"},
+  {jp:"航空障害灯",kana:"こうくうしょうがいとう",vn:"Đèn cảnh báo hàng không — bắt buộc từ độ cao 60m",tag:"Kỹ thuật"},
+  {jp:"無線機",kana:"むせんき",vn:"Máy bộ đàm — một số loại cần giấy phép, dùng không phép là vi phạm pháp luật",tag:"Kỹ thuật"},
+  {jp:"消防法",kana:"しょうぼうほう",vn:"Luật phòng cháy — giảm thiệt hại từ hỏa hoạn và thiên tai",tag:"Luật"},
+  {jp:"水道法",kana:"すいどうほう",vn:"Luật cấp nước — nước sạch, đủ, giá rẻ, nâng cao sức khỏe cộng đồng",tag:"Luật"},
+  {jp:"感電",kana:"かんでん",vn:"Bị điện giật — hậu quả khi xử lý điện sai cách, cùng với hỏa hoạn",tag:"An toàn"},
+  {jp:"工事担任者",kana:"こうじたんにんしゃ",vn:"Bằng giám sát thi công viễn thông và mạng cáp",tag:"Bằng cấp"},
+  {jp:"都市ガス",kana:"としがす",vn:"Khí đô thị dẫn qua ống — đối tượng của ガス事業法",tag:"Kỹ thuật"},
+  {jp:"騒音規制法",kana:"そうおんきせいほう",vn:"Luật kiểm soát tiếng ồn — bảo vệ môi trường sống và sức khỏe",tag:"Luật"},
+  {jp:"アスベスト",kana:"あすべすと",vn:"Amiăng — phải báo cáo 14 ngày trước khi phá dỡ công trình có chứa",tag:"An toàn"},
+  {jp:"技能士",kana:"ぎのうし",vn:"Danh hiệu sau khi đỗ 技能検定, khác hoàn toàn với 技術士",tag:"Bằng cấp"},
+  {jp:"元請け業者",kana:"もとうけぎょうしゃ",vn:"Tổng thầu — chịu trách nhiệm lập manifest rác thải công nghiệp",tag:"Tổ chức"},
+  {jp:"都道府県",kana:"とどうふけん",vn:"Tỉnh thành — đơn vị đặt lương tối thiểu và tiêu chuẩn xả thải",tag:"Tổ chức"},
+  {jp:"下水道",kana:"げすいどう",vn:"Hệ thống cống thoát nước — không được xả kim loại nặng vượt chuẩn",tag:"Môi trường"},
+  {jp:"カドミウム・鉛",kana:"かどみうむ・なまり",vn:"Cadmium và chì — kim loại nặng cấm xả vào cống vượt ngưỡng",tag:"Môi trường"},
+  {jp:"雇用改善計画",kana:"こようかいぜんけいかく",vn:"Kế hoạch cải thiện tuyển dụng xây dựng — lần 10: 2021 đến 2025",tag:"Kế hoạch"}
+];
+
+var VTAGS = (function(){var t=[];VOCAB.forEach(function(v){if(t.indexOf(v.tag)===-1)t.push(v.tag);});return t;})();
+var activeTag=null, searchStr="";
+
+function buildTags(){
+  document.getElementById("ftags").innerHTML = VTAGS.map(function(t){
+    return '<button class="ftag'+(activeTag===t?" on":"")+'" onclick="setVTag(\''+t+'\')">'+t+'</button>';
+  }).join("");
+}
+function setVTag(t){ activeTag = activeTag===t ? null : t; buildTags(); renderVocab(); }
+function filterVocab(v){ searchStr=v.toLowerCase(); renderVocab(); }
+function renderVocab(){
+  var f = VOCAB.filter(function(v){
+    var mt = !activeTag || v.tag===activeTag;
+    var ms = !searchStr || v.jp.indexOf(searchStr)>-1||v.kana.indexOf(searchStr)>-1||v.vn.toLowerCase().indexOf(searchStr)>-1;
+    return mt && ms;
+  });
+  document.getElementById("vgrid").innerHTML = f.map(function(v){
+    return '<div class="vcard"><div class="jp">'+v.jp+'</div><div class="kana">'+v.kana+'</div><div class="vn">'+v.vn+'</div><span class="vtag">'+v.tag+'</span></div>';
+  }).join("");
+}
+buildTags(); renderVocab();
+
+// QUIZ DATA — using arrays to avoid quote issues
+// Each item: [group, type, jp, kana, opts_array, answer_index, explanation]
+var QD = [
+  ["law","数字問題","法定労働時間では、１日何時間を超えて働かせてはならないか。","ほうていろうどうじかんでは、１にちなんじかんをこえてはたらかせてはならないか。",["６時間（６じかん）","８時間（８じかん）","10時間（10じかん）"],1,"1日の上限は8時間。セットで覚えること：1日8時間・1週40時間。6時間は休憩規定の境目であって労働上限ではない。10時間という規定は存在しない。"],
+  ["law","数字問題","労働時間が８時間を超える場合、休憩時間は何分以上与えなければならないか。","ろうどうじかんが８じかんをこえるばあい、きゅうけいじかんはなんぷんいじょうあたえなければならないか。",["45分（45ふん）","60分（60ふん）","90分（90ふん）"],1,"8時間超の場合は60分。2つのセットで丸ごと覚える：6時間超→45分、8時間超→60分。45分は6時間超の数字であり8時間超には使えない。90分という規定は存在しない。"],
+  ["law","数字問題","通常の残業（時間外労働）の割増賃金率は何％以上か。","つうじょうのざんぎょう（じかんがいろうどう）のわりましちんぎんりつはなんぱーせんといじょうか。",["25％以上","35％以上","50％以上"],0,"通常残業は25%。3種類を整理する：平日残業25%、休日出勤35%、月60時間超50%。休日のほうが平日より補償が高いという論理で25と35を区別する。35%は休日出勤の数字なので混同しないこと。"],
+  ["law","数字問題","休日出勤（休日労働）の割増賃金率は何％以上か。","きゅうじつしゅっきん（きゅうじつろうどう）のわりましちんぎんりつはなんぱーせんといじょうか。",["25％以上","35％以上","45％以上"],1,"休日労働は35%。45%は日本の法律に存在しない数字で惑わせるために置かれているだけ。25%は平日残業の数字。休日は普通の日より貴重だから補償も高い。この論理で25と35を区別する。"],
+  ["law","数字問題","時間外労働の上限時間として正しいものはどれか。","じかんがいろうどうのじょうげんじかんとしてただしいものはどれか。",["月30時間・年240時間","月45時間・年360時間","月60時間・年480時間"],1,"上限は月45時間・年360時間。このペアで覚える。30/240は割り算で導けそうに見えるが実際は違う。60/480は特別条項の数字であって通常上限ではない。45と360をセットで暗記。"],
+  ["law","数字問題","年次有給休暇は、雇い入れの日から何か月間継続勤務し、全労働日の何割以上出勤した場合に与えられるか。","ねんじゆうきゅうきゅうかは、やといいれのひからなんかげつかんけいぞくきんむし、ぜんろうどうびのなんわりいじょうしゅっきんしたばあいにあたえられるか。",["３か月・70割以上","６か月・70割以上","６か月・80割以上"],2,"条件は6か月継続勤務と全労働日の80%以上出勤。3か月は短すぎる。70%は要件として低すぎる。正解は6か月と80%のセット。この両方が揃って初めて10日間の有給が発生する。"],
+  ["law","穴埋め","労働者を解雇しようとする場合は、（　）日前に予告をしなければならない。","ろうどうしゃをかいこしようとするばあいは、なんにちまえによこくをしなければならないか。",["30日","14日","60日"],0,"解雇予告は30日前。14日は他国の労働法の数字で混同しやすい。60日は長すぎる。30日は1か月であり解雇される側が新しい仕事を探す時間として設定されている。即日解雇したい場合は30日分の賃金を支払えばよい。"],
+  ["law","誤り選択","賃金支払いの５原則として、正しくないものはどれか。","ちんぎんしはらいのごげんそくとして、ただしくないものはどれか。",["商品券で支払ってもよい","直接、労働者本人に支払う","毎月１回以上支払う"],0,"商品券での支払いは不可。賃金支払いの5原則は通貨払い、直接払い、全額払い、毎月払い、定期払い。商品券は通貨ではないため第1原則に違反する。"],
+  ["law","選択問題","パワー・ハラスメントとは何か。","ぱわー・はらすめんとはなにか。",["職場内での優位性を利用して業務の適正な範囲を超えて精神・肉体に苦痛を与える行為","職場で大きな声で話すこと","残業を断ること"],0,"パワハラの定義は3要素：職場内の優位性、業務の適正範囲を超える、精神または肉体に苦痛を与える。大声で話すだけ、残業を断るだけではパワハラにならない。3要素が全部そろって初めてパワハラ。"],
+  ["law","数字問題","労働条件として、使用者が必ず明示しなければならない項目は何項目か。","ろうどうじょうけんとして、しようしゃがかならずめいじしなければならないこうもくはなんこうもくか。",["３項目","４項目","６項目"],2,"必ず明示すべき労働条件は6項目：契約期間、勤務場所と業務内容、労働時間と休憩と休日、賃金、退職に関する事項、その他。外国人労働者が特に知るべき権利。3や4では全部カバーできない。"],
+  ["safety","統計問題","建設業の労働災害のうち、2021年の死亡事故で最も多い原因はどれか。","けんせつぎょうのろうどうさいがいのうち、2021ねんのしぼうじこでもっともおおいげんいんはどれか。",["墜落・転落（ついらく・てんらく）","崩壊・倒壊（ほうかい・とうかい）","交通事故（こうつうじこ）"],0,"2021年の建設業死亡事故第1位は墜落・転落。288件中110件で約38%。崩壊・倒壊や交通事故を大きく引き離している。だからこそフルハーネス義務化など高所安全対策が最優先とされている。"],
+  ["safety","選択問題","墜落制止用器具は、原則としてどの型を使用しなければならないか。","ついらくせいしようきぐは、げんそくとしてどのかたをしようしなければならないか。",["胴ベルト型（どうべるとがた）","フルハーネス型（ふるはーねすがた）","肩ベルト型（かたべるとがた）"],1,"原則はフルハーネス型。胴ベルト型は高所落下時に腹部に力が集中して致命的になるため原則廃止。フルハーネスは力を体全体に分散させるので安全性が高い。6.75m超で着用義務。肩ベルト型は日本の規格に存在しない。"],
+  ["safety","数字問題","ストレスチェックの実施が義務付けられているのは、何人以上の事業場か。","すとれすちぇっくのじっしがぎむづけられているのは、なんにんいじょうのじぎょうじょうか。",["10人以上","30人以上","50人以上"],2,"ストレスチェック義務は50人以上、年1回。50人は日本の労働法で複数の制度が連動するマジックナンバー。10人や30人は正式な閾値ではない。50人未満の事業場は努力義務にとどまる。"],
+  ["safety","数字問題","定期健康診断は、何年に１回行うことが義務付けられているか。","ていきけんこうしんだんは、なんねんに１かいおこなうことがぎむづけられているか。",["１年に１回","２年に１回","３年に１回"],0,"定期健康診断は毎年1回。2年や3年は法律上違反。全員対象、毎年必須。特殊健診は6か月ごとだが一般定期健診は年1回がルール。"],
+  ["safety","穴埋め","リスクアセスメントとは、職場の（　）を見つけ出し、これを取り除くための方法である。","りすくあせすめんととは、しょくばの（　）をみつけだし、これをとりのぞくためのほうほうである。",["良いところ","潜在的な危険性または有害性（せんざいてきなきけんせいまたはゆうがいせい）","作業員の技術"],1,"リスクアセスメントは潜在的な危険性または有害性を見つけ取り除く手法。良いところを見つける活動でも技術評価でもない。潜在的とはまだ表面化していない危険のこと。"],
+  ["safety","選択問題","労災保険の保険料を負担するのは誰か。","ろうさいほけんのほけんりょうをふたんするのはだれか。",["事業主が全額負担","労働者が全額負担","事業主と労働者が折半"],0,"労災保険料は事業主が全額負担。労働者は一円も払わない。なぜなら労働災害は事業主が作り出した職場環境で起きるから費用も責任も事業主が持つ。雇用保険は両者が分担するが労災は事業主のみ。絶対に混同しない。"],
+  ["safety","選択問題","病院での治療費は、労災保険からどのくらい支払われるか。","びょういんでのちりょうひは、ろうさいほけんからどのくらいしはらわれるか。",["半額（はんがく）","全額（ぜんがく）","70%（70ぱーせんと）"],1,"労災保険からの治療費は全額支給。半額でも70%でもない。現場でケガをしたら労災申請すれば医療費の自己負担はゼロ。これを知らずに普通の健康保険を使ってしまう外国人労働者が多い。必ず労災として申請すること。"],
+  ["safety","選択問題","通勤災害として認められるための条件はどれか。","つうきんさいがいとしてみとめられるためのじょうけんはどれか。",["合理的な経路および方法で移動中に起きた事故","どんな経路・方法でも事故に遭えば認められる","自転車での通勤は対象外"],0,"通勤災害の条件は合理的な経路と方法での移動中に起きた事故。どんな経路でもOKではない。飲み会帰りの寄り道中は対象外。自転車通勤は対象内。合理的な経路とは通常の自宅から職場のルートのこと。"],
+  ["safety","選択問題","「労災かくし」とはどのような行為か。","ろうさいかくしとはどのようなこういか。",["労働者が自分でケガを隠すこと","事故が起きた時刻を間違えて報告すること","使用者が労働者死傷病報告を提出せず、労災申請をしないこと"],2,"労災かくしは使用者が死傷病報告書を提出せず労災申請を意図的にしないこと。労働者が自分でケガを隠すのは個人の行動で労災かくしではない。時刻の間違いは記録ミスであり故意の隠蔽とは異なる。労災かくしは犯罪。"],
+  ["safety","数字問題","雇用保険の支給要件として、離職前２年間に被保険者期間が何か月以上必要か。","こようほけんのしきゅうようけんとして、りしょくまえ２ねんかんにひほけんしゃきかんがなんかげついじょうひつようか。",["６か月以上","12か月以上","24か月以上"],1,"雇用保険の受給条件は離職前2年間で12か月以上。6か月は短すぎる基準。24か月は2年間まるごとを意味するが条件は2年の中で12か月なので違う。月平均で考えると半分働いていればよいという設計になっている。"],
+  ["safety","選択問題","地域別最低賃金は、どの単位で設定されているか。","ちいきべつさいていちんぎんは、どのたんいでせっていされているか。",["国全体で一律","都道府県単位","市区町村単位"],1,"最低賃金は都道府県ごとに異なる。国全体一律ではない。東京と地方農村では生活コストが全く違うため。市区町村単位は細かすぎる。外国人労働者は自分が働く都道府県の最低賃金を必ず確認すること。"],
+  ["reg","選択問題","建設業法の目的として正しいものはどれか。","けんせつぎょうほうのもくてきとしてただしいものはどれか。",["建設業を営む者の資質の向上","建設業者の利益を最大化すること","建設工事の件数を増やすこと"],0,"建設業法の目的は業者の資質向上。利益最大化でも工事件数増加でもない。日本の法律の目的問題の鉄則：正解は常に人を守る、質を上げる、安全を確保する系の選択肢。利益や件数や速度が入った選択肢は全て誤り。"],
+  ["reg","選択問題","建築基準法は、どのような法律か。","けんちくきじゅんほうは、どのようなほうりつか。",["建設業者に許可を与えるための法律","建物の建築や利用に関して守らなければならない最低限のルールを定めた法律","建設工事の廃棄物処理を定めた法律"],1,"建築基準法は建物そのものの最低基準を定めた法律。業者許可は建設業法の役割。廃棄物は建設リサイクル法の領域。整理：建設業法は業者の質、建築基準法は建物の質、建設リサイクル法は廃棄物の処理。"],
+  ["reg","選択問題","産業廃棄物の処理に関するマニフェストを作成する義務があるのは誰か。","さんぎょうはいきぶつのしょりにかんするまにふぇすとをさくせいするぎむがあるのはだれか。",["各専門工事業者","元請け業者","発注者"],1,"マニフェスト作成義務は元請け業者。現場全体の責任を持つ元請けが廃棄物の流れを最初から最後まで追跡する。専門工事業者は自分の工事をするが廃棄物の最終管理責任は元請けにある。発注者は資金を出す側で廃棄物管理は担当しない。"],
+  ["reg","選択問題","建設リサイクル法では、廃棄物についてどのような対応が求められるか。","けんせつりさいくるほうでは、はいきぶつについてどのようなたいおうがもとめられるか。",["資材ごとに分別して再資源化・再利用を促進する","すべての廃棄物をまとめて処分する","廃棄物は現場で燃やしてよい"],0,"建設リサイクル法の求め：材料ごとに分別して再資源化・再利用を促進。まとめて処分は分別しないので法違反。現場で燃やすのは大気汚染と消防法違反と廃棄物処理法違反が全部重なる論外行為。"],
+  ["reg","数字問題","無人航空機（ドローン）の登録が義務化されている重量は何グラム以上か。","むじんこうくうき（どろーん）のとうろくがぎむかされているじゅうりょうはなんぐらむいじょうか。",["50g以上","100g以上","200g以上"],1,"ドローン登録義務は100g以上。50gは規制対象外。200gは大きすぎる印象。100gは板チョコ1枚分程度。それ以上の重さがあれば人に当たったとき危険だから登録が必要という発想。この数字は正確に覚えること。"],
+  ["reg","数字問題","地表または水面から何メートル以上の物件に、航空障害灯を設置しなければならないか。","ちひょうまたはすいめんからなんめーとるいじょうのぶっけんに、こうくうしょうがいとうをせっちしなければならないか。",["30m以上","45m以上","60m以上"],2,"航空障害灯の設置義務は60m以上。30mは低すぎる。45mも正式な数字ではない。60mはちょうど20階建てビル程度で小型機が飛ぶ高度と干渉し始める。6と0の2桁をシンプルに覚える。"],
+  ["reg","選択問題","免許が必要なトランシーバーを、無免許で使用すると、どうなるか。","めんきょがひつようなとらんしーばーを、むめんきょでしようすると、どうなるか。",["罰金はないが注意を受ける","違法になる","問題ない"],1,"無免許トランシーバー使用は電波法違反、つまり違法。注意だけで済む軽い問題ではない。問題ないは論外。建設現場では強力な業務用無線機をよく使うが使用には無線技士免許が必要な機種がある。知らなかったでは済まない。"],
+  ["reg","選択問題","消防法の目的として正しいものはどれか。","しょうぼうほうのもくてきとしてただしいものはどれか。",["火災または地震等の災害による被害を軽減する","建物の外観を美しく保つ","火災保険の加入を義務化する"],0,"消防法の目的は火災や地震などの災害による被害を軽減すること。外観を美しく保つのは都市景観の話で無関係。火災保険の義務化は保険業法の話で消防法の目的ではない。法律の目的問題の鉄則：人命・安全・被害軽減が答え。"],
+  ["reg","選択問題","水道法が目指すものはどれか。","すいどうほうがめざすものはどれか。",["清浄で豊富、安価な水を供給し、公衆衛生の向上を図る","水の価格を高く設定して利益を上げる","工場への水の供給のみを目的とする"],0,"水道法の目的は清潔で豊富で安価な水の供給で公衆衛生を高めること。価格を高くして利益を上げるのは公共サービスの目的と真逆。工場のみというのは目的を狭めすぎ。4つのキーワード：清浄、豊富、安価、公衆衛生。"],
+  ["reg","選択問題","電気を扱い方を間違えると、何につながるか。","でんきをあつかいかたをまちがえると、なににつながるか。",["騒音（そうおん）","水質汚染（すいしつおせん）","火災や感電（かさいやかんでん）"],2,"電気の誤取扱いが直接つながる危険は火災と感電。騒音や水質汚染は電気ミスの直接的結果ではない。これは常識問題だが試験に出る。現場で慣れたからといって電気を雑に扱う人が事故を起こすから。火災と感電の2語をセットで答える。"],
+  ["reg","選択問題","電気通信工事を実施・監督するのに必要な資格はどれか。","でんきつうしんこうじをじっし・かんとくするのにひつようなしかくはどれか。",["電気工事士（でんきこうじし）","工事担任者（こうじたんにんしゃ）","消防設備士（しょうぼうせつびし）"],1,"電気通信工事の担当資格は工事担任者。電気工事士は電力系（コンセント・配線・分電盤）専門。消防設備士は火災報知器やスプリンクラー専門。3人は全員電気っぽい名前だが全く違う仕事をする別の資格。"],
+  ["reg","穴埋め","ガス事業法は、導管によりガスを供給する（　）ガス事業に関して、保安の確保を目的とした法律である。","がすじぎょうほうは、どうかんによりがすをきょうきゅうする（　）がすじぎょうにかんして、ほあんのかくほをもくてきとしたほうりつである。",["都市（とし）","LP","天然（てんねん）"],0,"ガス事業法は都市ガス、導管で供給するガスを対象とした法律。LPガスはボンベで供給するため別の法律が適用。天然ガスは原料の話。導管による供給というキーワードが都市ガスを特定する決め手。"],
+  ["reg","選択問題","騒音規制法・振動防止法の目的として正しいものはどれか。","そうおんきせいほう・しんどうぼうしほうのもくてきとしてただしいものはどれか。",["建設工事を速く進めること","生活環境を保全し、国民の健康を保護すること","建設機械の性能を向上させること"],1,"騒音規制法と振動規制法の目的は生活環境保全と国民の健康保護。工事を速く進めることや機械性能の向上は目的ではない。現場の騒音と振動は近隣住民に深刻な悪影響を与えるため時間帯やレベルを規制している。"],
+  ["reg","数字問題","アスベストが使用されている建築物を解体する場合、作業開始の何日前までに都道府県知事に届け出ることが義務付けられているか。","あすべすとがしようされているけんちくぶつをかいたいするばあい、さぎょうかいしのなんにちまえまでにとどけでることがぎむづけられているか。",["７日前","14日前","30日前"],1,"アスベスト解体の届出期限は作業開始14日前まで。7日は審査に間に合わない。30日は長すぎる。14日が正解。アスベストは発がん性が極めて高く粉塵飛散防止のための作業計画を事前に審査する時間が必要。"],
+  ["reg","選択問題","技能検定に合格すると、何と名乗ることができるか。","ぎのうけんていにごうかくすると、なんとなのることができるか。",["技術士（ぎじゅつし）","技能長（ぎのうちょう）","技能士（ぎのうし）"],2,"技能検定に合格した人の称号は技能士。技術士は全く別の国家資格で理工学の高度な技術者に与えられる。技能長という称号は公式には存在しない。技能士は国家資格で名刺や履歴書に書ける。"],
+  ["reg","選択問題","労災保険・雇用保険の保険料について、正しいものはどれか。","ろうさいほけん・こようほけんのほけんりょうについて、ただしいものはどれか。",["労災保険料は事業主が全額負担し、雇用保険料は労働者と事業主が支払う","労災保険も雇用保険も、保険料は労働者が全額負担する","どちらの保険料も事業主が全額負担する"],0,"整理：労災保険は事業主が全額、雇用保険は両者が分担。選択肢2は労働者が全額だが労災はこれではない。選択肢3は事業主が全額だが雇用保険はこれではない。唯一2種類を正確に説明しているのが選択肢1。"],
+  ["reg","数字問題","第10次建設雇用改善計画の期間として正しいものはどれか。","だい10じけんせつこようかいぜんけいかくのきかんとしてただしいものはどれか。",["2018年〜2022年","2021年〜2025年","2023年〜2027年"],1,"第10次計画は2021年から2025年。2018〜2022は第9次（前の計画）。2023〜2027は第11次（次の計画）。2021年はコロナ禍明けで建設需要が急回復した時期、2025年は大阪万博。この時代背景とセットで覚えると忘れにくい。"],
+  ["reg","選択問題","公共の下水道に流してはいけない排水として、正しいものはどれか。","こうきょうのげすいどうにながしてはいけないはいすいとして、ただしいものはどれか。",["きれいな雨水","家庭の生活排水","基準値以上のカドミウムや鉛を含む水"],2,"下水道に流してはいけないのは基準値超えの重金属を含む水。きれいな雨水は問題なし。家庭の生活排水は下水道の主な目的で流すことが前提。カドミウムと鉛は体内に蓄積して腎臓障害やがんを引き起こす。"],
+  ["reg","選択問題","工事現場からの排水を下水道や河川に流す場合、何に従わなければならないか。","こうじげんばからはっせいするはいすいをげすいどうやかせんにながすばあい、なににしたがわなければならないか。",["元請け業者が定めた基準","各都道府県が定めた基準","発注者が定めた基準"],1,"工事排水の基準は各都道府県が定める。元請け業者は現場内のルールを作るが法律的な排水基準は都道府県の権限。発注者は資金を出す立場で排水規制の権限はない。都道府県ごとに地形や水系が異なるため地域ごとの基準が現実に合っている。"]
+];
+
+var mode="all", qs=[], qi=0, sc=0, answered=false;
+
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var tmp=a[i]; a[i]=a[j]; a[j]=tmp;
+  }
+  return a;
+}
+function getQs(){
+  var all=QD.slice();
+  if(mode==="all") return shuffle(all);
+  return shuffle(all.filter(function(q){return q[0]===mode;}));
+}
+function setMode(m,btn){
+  mode=m;
+  var btns=document.querySelectorAll(".qmode");
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove("on");
+  btn.classList.add("on");
+  restart();
+}
+function restart(){
+  qs=getQs(); qi=0; sc=0; answered=false;
+  document.getElementById("resultBox").classList.remove("on");
+  document.getElementById("quizArea").style.display="";
+  document.getElementById("scoreNum").textContent=0;
+  document.getElementById("btnext").style.display="none";
+  document.getElementById("qTot").textContent=qs.length;
+  renderQ();
+}
+function renderQ(){
+  if(!qs.length) return;
+  var q=qs[qi];
+  // q = [group, type, jp, kana, opts[], answer, explanation]
+  var pct=Math.round(qi/qs.length*100);
+  document.getElementById("qIdx").textContent=qi+1;
+  document.getElementById("pfill").style.width=pct+"%";
+  document.getElementById("qPct").textContent=pct+"%";
+  answered=false;
+  document.getElementById("btnext").style.display="none";
+  var opts=q[4].map(function(o,i){
+    return '<button class="opt" onclick="pick('+i+')" id="opt'+i+'"><span class="lbl">'+String.fromCharCode(65+i)+'</span><span>'+o+'</span></button>';
+  }).join("");
+  document.getElementById("qContainer").innerHTML=
+    '<div class="qbox">'+
+    '<div class="qmeta"><span class="qnum">問 '+(qi+1)+' / '+qs.length+'</span><span class="qtype">'+q[1]+'</span></div>'+
+    '<div class="qjp">'+q[2]+'</div>'+
+    '<div class="qkana">'+q[3]+'</div>'+
+    '<div class="opts">'+opts+'</div>'+
+    '<div class="expl" id="expl">'+q[6]+'</div>'+
+    '</div>';
+}
+function pick(i){
+  if(answered) return;
+  answered=true;
+  var q=qs[qi];
+  var btns=document.querySelectorAll(".opt");
+  for(var j=0;j<btns.length;j++){
+    btns[j].disabled=true;
+    if(j===q[5]) btns[j].classList.add("correct");
+    else if(j===i) btns[j].classList.add("wrong");
+  }
+  if(i===q[5]){sc++;document.getElementById("scoreNum").textContent=sc;}
+  document.getElementById("expl").classList.add("on");
+  document.getElementById("btnext").style.display="inline-block";
+}
+function nextQ(){
+  qi++;
+  if(qi>=qs.length) showResult();
+  else renderQ();
+}
+function showResult(){
+  document.getElementById("quizArea").style.display="none";
+  document.getElementById("resultBox").classList.add("on");
+  var pct=Math.round(sc/qs.length*100);
+  document.getElementById("rScore").textContent=sc+" / "+qs.length;
+  var msg="";
+  if(pct>=90) msg="Xuất sắc! Nắm chắc chương 2 rồi! ("+pct+"%)";
+  else if(pct>=75) msg="Khá tốt! Ôn lại phần yếu là đủ thi. ("+pct+"%)";
+  else if(pct>=50) msg="Cần ôn kỹ hơn, đặc biệt phần số liệu. ("+pct+"%)";
+  else msg="Đọc lại lý thuyết và bảng số, rồi làm lại nhé. ("+pct+"%)";
+  document.getElementById("rMsg").textContent=msg;
+}
+function showTab(id,btn){
+  var secs=document.querySelectorAll(".sec");
+  for(var i=0;i<secs.length;i++) secs[i].classList.remove("on");
+  var nbtns=document.querySelectorAll(".nbtn");
+  for(var i=0;i<nbtns.length;i++) nbtns[i].classList.remove("on");
+  document.getElementById(id).classList.add("on");
+  btn.classList.add("on");
+}
+
+restart();
+</script>
+</body>
+</html>
